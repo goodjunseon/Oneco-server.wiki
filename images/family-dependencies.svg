@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1776" height="808" viewBox="0 0 888 404" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif" fill="#182635">
+  <title>자녀 목록 조회의 패키지 의존 방향</title>
+  <desc>dev에서 학습 기록은 가족 저장소를 참조하고 가족은 학습 기록의 MemberItem을 참조했다. refactor/1에서는 가족이 ConnectedChild를 반환하고 학습 기록에서 변환한다.</desc>
+  <rect width="888" height="404" fill="#fff"/>
+  <g font-size="21" font-weight="700">
+    <text x="24" y="36">변경 전</text>
+    <text x="24" y="236">변경 후</text>
+  </g>
+  <g font-size="18" font-weight="600" fill="#536575">
+    <text x="100" y="36">dev</text><text x="100" y="236">refactor/1</text>
+  </g>
+  <path d="M24 198H864" stroke="#d5dfe5" stroke-width="1.5"/>
+  <g stroke-width="1.5">
+    <g fill="#fff3df" stroke="#e4ad62">
+      <rect x="24" y="56" width="280" height="119" rx="12"/>
+      <rect x="24" y="256" width="280" height="119" rx="12"/>
+    </g>
+    <g fill="#e8f8ef" stroke="#80bea1">
+      <rect x="584" y="56" width="280" height="119" rx="12"/>
+      <rect x="584" y="256" width="280" height="119" rx="12"/>
+    </g>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="19" font-weight="700">
+      <g fill="#924701"><text x="164" y="87">StudyRecord</text><text x="164" y="287">StudyRecord</text></g>
+      <g fill="#146244"><text x="724" y="87">family</text><text x="724" y="287">family</text></g>
+    </g>
+    <g font-weight="700" font-size="17.5">
+      <text x="164" y="121">FamilyRelationQueryAdapter</text>
+      <text x="164" y="321">FamilyRelationQueryAdapter</text>
+      <text x="724" y="121">FamilyRelationJpaRepository</text>
+      <text x="724" y="321">FamilyRelationJpaRepository</text>
+    </g>
+    <g font-size="16.5" fill="#394e61">
+      <text x="164" y="151">MemberItem을 그대로 사용</text>
+      <text x="164" y="351">MemberItem으로 변환</text>
+      <text x="724" y="151">List&lt;MemberItem&gt; 반환</text>
+      <text x="724" y="351">List&lt;ConnectedChild&gt; 반환</text>
+    </g>
+    <g font-weight="600" font-size="17">
+      <text x="444" y="80">가족 저장소 호출</text>
+      <text x="444" y="162" fill="#a53524">학습 기록의 MemberItem 참조</text>
+      <text x="444" y="303">가족 저장소 호출</text>
+      <text x="444" y="348">가족이 정의한 타입 사용</text>
+    </g>
+  </g>
+  <path d="M305 94h266 M305 319h266" stroke="#3a5266" stroke-width="2.5"/>
+  <path d="M582 94l-13 -7v14z M582 319l-13 -7v14z" fill="#3a5266"/>
+  <path d="M583 132H317" stroke="#b4432e" stroke-width="2.5"/>
+  <path d="M306 132l13 -7v14z" fill="#b4432e"/>
+</svg>

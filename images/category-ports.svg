@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1776" height="736" viewBox="0 0 888 368" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif" fill="#182635">
+  <title>카테고리 조회의 코드 의존 관계</title>
+  <desc>컨트롤러와 서비스는 입력 포트를, 서비스와 저장 어댑터는 출력 포트를 참조한다. JPA 저장소는 저장 어댑터가 사용한다.</desc>
+  <rect width="888" height="368" fill="#fff"/>
+  <text x="24" y="40" font-size="23" font-weight="700">카테고리 조회의 코드 의존 관계</text>
+  <g stroke="#3a5266" stroke-width="2.3">
+    <path d="M594 33h44"/><path d="M737 33h45" stroke-dasharray="6 4"/>
+  </g>
+  <path fill="#3a5266" d="M645 33l-11 -6v12z M789 33l-11 -6v12z"/>
+  <g font-size="16" font-weight="600"><text x="656" y="39">사용</text><text x="800" y="39">구현</text></g>
+  <g stroke-width="1.5">
+    <rect x="24" y="72" width="242" height="107" rx="12" fill="#f1f4f7" stroke="#a6b4c0"/>
+    <g fill="#fff3df" stroke="#e4ad62">
+      <rect x="323" y="72" width="242" height="107" rx="12"/>
+      <rect x="622" y="72" width="242" height="107" rx="12"/>
+      <rect x="622" y="237" width="242" height="107" rx="12"/>
+    </g>
+    <g fill="#e8f8ef" stroke="#80bea1">
+      <rect x="323" y="237" width="242" height="107" rx="12"/>
+      <rect x="24" y="237" width="242" height="107" rx="12"/>
+    </g>
+  </g>
+  <g stroke="#3a5266" fill="none" stroke-width="2.5">
+    <path d="M267 126h45 M743 180v46 M322 291h-46"/>
+    <path d="M621 126h-46 M566 291h46" stroke-dasharray="6 4"/>
+  </g>
+  <path fill="#3a5266" d="M321 126l-12 -6.5v13z M567 126l12 -6.5v13z M743 235l-6.5 -12h13z M620 291l-12 -6.5v13z M268 291l12 -6.5v13z"/>
+  <g text-anchor="middle">
+    <g font-weight="700" font-size="16">
+      <text x="145" y="100" fill="#435d73">입력 어댑터</text>
+      <g fill="#924701">
+        <text x="444" y="100">입력 포트</text>
+        <text x="743" y="100">애플리케이션 서비스</text>
+        <text x="743" y="265">출력 포트</text>
+      </g>
+      <g fill="#146244">
+        <text x="444" y="265">출력 어댑터</text>
+        <text x="145" y="265">JPA 저장소</text>
+      </g>
+    </g>
+    <g font-size="17.5" font-weight="700">
+      <text x="145" y="131">CategoryController</text>
+      <text x="444" y="131">GetCategoriesUseCase</text>
+      <text x="743" y="131">GetCategoriesService</text>
+      <text x="743" y="296">CategoryPersistencePort</text>
+      <text x="444" y="296" font-size="16.5">CategoryPersistenceAdapter</text>
+      <text x="145" y="296">CategoryJpaRepository</text>
+    </g>
+    <g font-size="16" fill="#3b4e60">
+      <text x="145" y="158">GET /api/categories</text>
+      <text x="444" y="158">getCategories()</text>
+      <text x="743" y="158">CategoriesResult로 변환</text>
+      <text x="743" y="323">findAllCategories()</text>
+      <text x="444" y="323">공개 조건과 정렬 지정</text>
+      <text x="145" y="323">findByVisibility(…)</text>
+    </g>
+  </g>
+</svg>
